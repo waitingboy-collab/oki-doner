@@ -258,12 +258,12 @@ html.fx .tilt.rolling .glare{opacity:.6}
         <div class="line"><svg><use href="#i-pin"/></svg><div><small>Адрес</small><a href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%8A%D1%80+%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B5%D0%B2+8%2C+6900+%D0%9A%D1%80%D1%83%D0%BC%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4" rel="noopener">ул. Димитър Благоев 8, 6900 Крумовград</a><small>Отвори в Google Maps</small></div></div>
         <div class="line"><svg><use href="#i-clock"/></svg><div style="flex:1"><small>Работно време</small>
           <ul class="hours" id="hours">
-            <li data-d="1"><span>Понеделник</span><b>8:00 – 20:00</b></li>
-            <li data-d="2"><span>Вторник</span><b>8:00 – 20:00</b></li>
-            <li data-d="3"><span>Сряда</span><b>8:00 – 20:00</b></li>
-            <li data-d="4"><span>Четвъртък</span><b>8:00 – 20:00</b></li>
-            <li data-d="5"><span>Петък</span><b>8:00 – 20:00</b></li>
-            <li data-d="6"><span>Събота</span><b>9:00 – 19:00</b></li>
+            <li data-d="1"><span>Понеделник</span><b>9:00 – 18:00</b></li>
+            <li data-d="2"><span>Вторник</span><b>9:00 – 18:00</b></li>
+            <li data-d="3"><span>Сряда</span><b>9:00 – 18:00</b></li>
+            <li data-d="4"><span>Четвъртък</span><b>9:00 – 18:00</b></li>
+            <li data-d="5"><span>Петък</span><b>9:00 – 18:00</b></li>
+            <li data-d="6"><span>Събота</span><b>9:00 – 18:00</b></li>
             <li data-d="0" class="closed"><span>Неделя</span><b>Затворено</b></li>
           </ul></div></div>
         <div class="line"><svg><use href="#i-phone"/></svg><div><small>Телефон за поръчки</small><a href="tel:+359883411386">088 341 1386</a></div></div>
@@ -296,7 +296,7 @@ html.fx .tilt.rolling .glare{opacity:.6}
       `<div class="row"><span>${n}</span><span class="price">${p} €</span></div>`).join('')}</article>`).join('');
 
   // работно време: подчертава днешния ден и показва дали е отворено сега (часът в България)
-  const H = {1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[9,19],0:null};
+  const H = {1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,18],0:null};
   const names = ['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
   const sofia = () => {
     const p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sofia',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
