@@ -28,7 +28,7 @@ h2{font-size:clamp(30px,4.2vw,44px);color:var(--brown)}
 /* header */
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px "Roboto Slab",serif;color:var(--brown)}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;font:800 22px "Roboto Slab",serif;color:var(--brown)}
 .logo i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f59a4a,var(--orange) 55%,#a84b10);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);display:grid;place-items:center;font:800 15px "Roboto Slab";color:#fff;font-style:normal}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;color:var(--soft)}
@@ -47,6 +47,11 @@ nav a:hover{background:var(--wood);color:var(--ink)}
 .tag{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--brown);font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px}
 .hero h1{font-size:clamp(38px,5.6vw,60px);color:var(--brown);margin:18px 0 14px}
 .hero h1 span{display:block;color:var(--green)}
+.hero h1 .h1a{color:inherit}
+.langs{display:flex;background:var(--wood);border-radius:999px;padding:3px;gap:2px;flex:none}
+.langs button{font:600 13px/1 Rubik,system-ui,sans-serif;min-width:40px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--brown);box-shadow:0 1px 4px rgba(90,47,23,.18)}
+.langs button:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
 .lead{font-size:18px;color:var(--soft);max-width:34em;margin:0 0 24px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
@@ -161,6 +166,13 @@ html.fx .tilt.rolling .glare{opacity:.6}
   nav{display:none}
   .bar .call span{display:none}
   .bar .call{padding:8px 14px;margin-left:auto}
+  .bar{gap:10px}
+  .langs button{min-width:34px}
+}
+@media(max-width:400px){
+  .logo{font-size:18px;gap:8px}
+  .logo i{width:32px;height:32px;font-size:13px}
+  .bar{padding-inline:12px;gap:8px}
   .collage{gap:10px}
   .ghead .arrows{display:none}
 }
@@ -180,12 +192,13 @@ html.fx .tilt.rolling .glare{opacity:.6}
 <header>
   <div class="bar">
     <a class="logo" href="#top"><i>O</i>Oki Döner</a>
-    <nav aria-label="Основна навигация">
-      <a href="#menu">Меню</a>
-      <a href="#gallery">Заведението</a>
-      <a href="#contact">Контакти</a>
+    <nav data-i18n-aria="navLabel" aria-label="Основна навигация">
+      <a href="#menu" data-i18n="navMenu">Меню</a>
+      <a href="#gallery" data-i18n="navPlace">Заведението</a>
+      <a href="#contact" data-i18n="navContact">Контакти</a>
     </nav>
-    <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg><span>Обади се</span></a>
+    <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg><span data-i18n="call">Обади се</span></a>
+    <div class="langs" role="group" aria-label="Език / Language / Dil"><button type="button" data-lang="bg" aria-pressed="true">BG</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></div>
   </div>
 </header>
 
@@ -193,24 +206,24 @@ html.fx .tilt.rolling .glare{opacity:.6}
   <section class="band hero" data-bg="0">
     <div class="wrap hgrid">
       <div>
-        <span class="tag">Ново място · ул. Димитър Благоев 8</span><span class="status" id="status" hidden><i></i><span></span></span>
-        <h1>Пилешки дюнер<span>в Крумовград</span></h1>
-        <p class="lead">В питка, в палачинка, в бокс или порция с картофки. Пресни зеленчуци от витрината, месо от шиша и обновен уютен салон.</p>
+        <span class="tag" data-i18n="tag">Ново място · ул. Димитър Благоев 8</span><span class="status" id="status" hidden><i></i><span></span></span>
+        <h1><span data-i18n="h1a" class="h1a">Пилешки дюнер</span><span data-i18n="h1b">в Крумовград</span></h1>
+        <p class="lead" data-i18n="lead">В питка, в палачинка, в бокс или порция с картофки. Пресни зеленчуци от витрината, месо от шиша и обновен уютен салон.</p>
         <div class="ctas">
-          <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg>Обади се: 088 341 1386</a>
-          <a class="btn ghost" href="#menu">Виж менюто</a>
+          <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg><span data-i18n="callNum">Обади се: 088 341 1386</span></a>
+          <a class="btn ghost" href="#menu" data-i18n="seeMenu">Виж менюто</a>
         </div>
         <ul class="facts">
-          <li><svg><use href="#i-bag"/></svg>Предварителни поръчки по телефона</li>
-          <li><svg><use href="#i-seat"/></svg>Салон с маси</li>
-          <li><svg><use href="#i-pin"/></svg>Център на Крумовград</li>
+          <li><svg><use href="#i-bag"/></svg><span data-i18n="f1">Предварителни поръчки по телефона</span></li>
+          <li><svg><use href="#i-seat"/></svg><span data-i18n="f2">Салон с маси</span></li>
+          <li><svg><use href="#i-pin"/></svg><span data-i18n="f3">Център на Крумовград</span></li>
         </ul>
       </div>
       <div class="collage">
-        <figure class="c1"><img data-tex="0" src="img/front.jpg" alt="Входът на Oki Döner с бели и златни балони" width="1050" height="1400"></figure>
-        <figure class="c2"><img data-tex="1" src="img/counter.jpg" alt="Тезгяхът с шиша, пресните зеленчуци и менюто" width="1400" height="1050"></figure>
-        <figure class="c3"><img data-tex="3" src="img/inside2.jpg" alt="Салонът със зелена стена и дървен таван" width="1050" height="1400"></figure>
-        <div class="stamp">Дюнер от<b>3,50 €</b></div>
+        <figure class="c1"><img data-tex="0" src="img/front.jpg" data-i18n-alt="alt1" alt="Входът на Oki Döner с бели и златни балони" width="1050" height="1400"></figure>
+        <figure class="c2"><img data-tex="1" src="img/counter.jpg" data-i18n-alt="alt2" alt="Тезгяхът с шиша, пресните зеленчуци и менюто" width="1400" height="1050"></figure>
+        <figure class="c3"><img data-tex="3" src="img/inside2.jpg" data-i18n-alt="alt3" alt="Салонът със зелена стена и дървен таван" width="1050" height="1400"></figure>
+        <div class="stamp"><span data-i18n="stampA">Дюнер от</span><b data-i18n="stampB">3,50 €</b></div>
       </div>
     </div>
   </section>
@@ -218,13 +231,13 @@ html.fx .tilt.rolling .glare{opacity:.6}
   <section class="band menu" id="menu" data-bg="1">
     <div class="wrap">
       <div class="mhead">
-        <h2>Меню и цени</h2>
-        <p>Всичко е с пилешко месо от шиша, пресни зеленчуци и сосове по избор.</p>
+        <h2 data-i18n="menuH">Меню и цени</h2>
+        <p data-i18n="menuSub">Всичко е с пилешко месо от шиша, пресни зеленчуци и сосове по избор.</p>
       </div>
       <div class="boards" id="boards"></div>
-      <p class="note">Цените са в евро, както са на табелата в заведението.</p>
+      <p class="note" data-i18n="note">Цените са в евро, както са на табелата в заведението.</p>
       <div class="order">
-        <p><strong>Бързате?</strong> Обадете се предварително и поръчката ви ще е готова, когато дойдете.</p>
+        <p><strong data-i18n="hurry">Бързате?</strong> <span data-i18n="hurryTxt">Обадете се предварително и поръчката ви ще е готова, когато дойдете.</span></p>
         <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg>088 341 1386</a>
       </div>
     </div>
@@ -234,19 +247,19 @@ html.fx .tilt.rolling .glare{opacity:.6}
     <div class="wrap">
       <div class="ghead">
         <div>
-          <h2>Заведението</h2>
-          <p>Обновен салон, чист тезгях и витрина с пресни продукти.</p>
+          <h2 data-i18n="galH">Заведението</h2>
+          <p data-i18n="galSub">Обновен салон, чист тезгях и витрина с пресни продукти.</p>
         </div>
         <div class="arrows">
-          <button class="arrow" id="prev" aria-label="Предишна снимка">‹</button>
-          <button class="arrow" id="next" aria-label="Следваща снимка">›</button>
+          <button class="arrow" id="prev" data-i18n-aria="prev" aria-label="Предишна снимка">‹</button>
+          <button class="arrow" id="next" data-i18n-aria="next" aria-label="Следваща снимка">›</button>
         </div>
       </div>
-      <div class="gal" id="gal" tabindex="0" aria-label="Снимки от заведението">
-        <figure><img data-tex="2" src="img/inside1.jpg" alt="Салонът с кожени столове и дървени маси" loading="lazy" width="1050" height="1400"><figcaption>Салонът</figcaption></figure>
-        <figure><img src="img/counter.jpg" alt="Тезгяхът и шишът" loading="lazy" width="1400" height="1050"><figcaption>Тезгяхът и шишът</figcaption></figure>
-        <figure><img src="img/inside2.jpg" alt="Изглед от входа към салона" loading="lazy" width="1050" height="1400"><figcaption>Изглед от входа</figcaption></figure>
-        <figure><img src="img/front.jpg" alt="Фасадата на Oki Döner" loading="lazy" width="1050" height="1400"><figcaption>ул. Димитър Благоев 8</figcaption></figure>
+      <div class="gal" id="gal" tabindex="0" data-i18n-aria="galLabel" aria-label="Снимки от заведението">
+        <figure><img data-tex="2" src="img/inside1.jpg" data-i18n-alt="alt4" alt="Салонът с кожени столове и дървени маси" loading="lazy" width="1050" height="1400"><figcaption data-i18n="cap1">Салонът</figcaption></figure>
+        <figure><img src="img/counter.jpg" data-i18n-alt="cap2" alt="Тезгяхът и шишът" loading="lazy" width="1400" height="1050"><figcaption data-i18n="cap2">Тезгяхът и шишът</figcaption></figure>
+        <figure><img src="img/inside2.jpg" data-i18n-alt="alt5" alt="Изглед от входа към салона" loading="lazy" width="1050" height="1400"><figcaption data-i18n="cap3">Изглед от входа</figcaption></figure>
+        <figure><img src="img/front.jpg" data-i18n-alt="alt6" alt="Фасадата на Oki Döner" loading="lazy" width="1050" height="1400"><figcaption data-i18n="street">ул. Димитър Благоев 8</figcaption></figure>
       </div>
     </div>
   </section>
@@ -254,67 +267,186 @@ html.fx .tilt.rolling .glare{opacity:.6}
   <section class="band contact" id="contact" data-bg="3">
     <div class="wrap cgrid">
       <div class="info">
-        <h2>Как да ни намерите</h2>
-        <div class="line"><svg><use href="#i-pin"/></svg><div><small>Адрес</small><a href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%8A%D1%80+%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B5%D0%B2+8%2C+6900+%D0%9A%D1%80%D1%83%D0%BC%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4" rel="noopener">ул. Димитър Благоев 8, 6900 Крумовград</a><small>Отвори в Google Maps</small></div></div>
-        <div class="line"><svg><use href="#i-clock"/></svg><div style="flex:1"><small>Работно време</small>
+        <h2 data-i18n="findH">Как да ни намерите</h2>
+        <div class="line"><svg><use href="#i-pin"/></svg><div><small data-i18n="addrL">Адрес</small><a href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%8A%D1%80+%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B5%D0%B2+8%2C+6900+%D0%9A%D1%80%D1%83%D0%BC%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4" rel="noopener" data-i18n="addr">ул. Димитър Благоев 8, 6900 Крумовград</a><small data-i18n="maps">Отвори в Google Maps</small></div></div>
+        <div class="line"><svg><use href="#i-clock"/></svg><div style="flex:1"><small data-i18n="hoursL">Работно време</small>
           <ul class="hours" id="hours">
-            <li data-d="1"><span>Понеделник</span><b>9:00 – 18:00</b></li>
-            <li data-d="2"><span>Вторник</span><b>9:00 – 18:00</b></li>
-            <li data-d="3"><span>Сряда</span><b>9:00 – 18:00</b></li>
-            <li data-d="4"><span>Четвъртък</span><b>9:00 – 18:00</b></li>
-            <li data-d="5"><span>Петък</span><b>9:00 – 18:00</b></li>
-            <li data-d="6"><span>Събота</span><b>9:00 – 18:00</b></li>
-            <li data-d="0" class="closed"><span>Неделя</span><b>Затворено</b></li>
+            <li data-d="1"><span data-i18n="d1">Понеделник</span><b>9:00 – 18:00</b></li>
+            <li data-d="2"><span data-i18n="d2">Вторник</span><b>9:00 – 18:00</b></li>
+            <li data-d="3"><span data-i18n="d3">Сряда</span><b>9:00 – 18:00</b></li>
+            <li data-d="4"><span data-i18n="d4">Четвъртък</span><b>9:00 – 18:00</b></li>
+            <li data-d="5"><span data-i18n="d5">Петък</span><b>9:00 – 18:00</b></li>
+            <li data-d="6"><span data-i18n="d6">Събота</span><b>9:00 – 18:00</b></li>
+            <li data-d="0" class="closed"><span data-i18n="d0">Неделя</span><b data-i18n="closed">Затворено</b></li>
           </ul></div></div>
-        <div class="line"><svg><use href="#i-phone"/></svg><div><small>Телефон за поръчки</small><a href="tel:+359883411386">088 341 1386</a></div></div>
-        <div class="line"><svg><use href="#i-fb"/></svg><div><small>Facebook</small><a href="https://www.facebook.com/share/19qyFktWgw/" rel="noopener">Oki döner</a><small>Новини, оферти и нови снимки</small></div></div>
+        <div class="line"><svg><use href="#i-phone"/></svg><div><small data-i18n="phoneL">Телефон за поръчки</small><a href="tel:+359883411386">088 341 1386</a></div></div>
+        <div class="line"><svg><use href="#i-fb"/></svg><div><small>Facebook</small><a href="https://www.facebook.com/share/19qyFktWgw/" rel="noopener">Oki döner</a><small data-i18n="fbSub">Новини, оферти и нови снимки</small></div></div>
       </div>
       <div class="qr">
-        <h3>Последвайте ни във Facebook</h3>
-        <div class="qrbox" role="img" aria-label="QR код към Facebook страницата на Oki döner"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#1d1a17" d="M2 2.5h7m1 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m7 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m2 0h1m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m-15 1h1m2 0h6m1 0h5m2 0h2m2 0h1m2 0h1m1 0h3m-26 1h3m1 0h2m6 0h1m1 0h4m2 0h2m1 0h2m-26 1h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m6 0h1m2 0h1m-27 1h2m5 0h1m1 0h3m2 0h1m1 0h2m1 0h1m5 0h1m2 0h1m-28 1h6m1 0h1m1 0h2m3 0h1m4 0h1m1 0h2m4 0h1m-27 1h2m1 0h1m3 0h1m2 0h5m5 0h1m1 0h5m-27 1h2m1 0h2m2 0h2m3 0h2m1 0h7m2 0h1m1 0h1m-29 1h2m1 0h1m1 0h1m1 0h3m2 0h1m3 0h1m2 0h1m1 0h4m1 0h1m1 0h1m-26 1h2m1 0h2m1 0h1m3 0h1m2 0h1m2 0h2m4 0h1m-26 1h1m1 0h4m3 0h2m1 0h1m1 0h3m1 0h3m3 0h1m1 0h2m-28 1h3m3 0h2m7 0h1m1 0h3m1 0h2m2 0h1m2 0h1m-29 1h2m1 0h1m4 0h1m1 0h2m1 0h1m4 0h1m2 0h6m-27 1h3m2 0h2m1 0h1m1 0h1m4 0h1m1 0h1m2 0h8m-20 1h1m1 0h7m1 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m3 0h2m1 0h6m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h7m1 0h1m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m3 0h3m3 0h1m1 0h1m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h1m8 0h1m2 0h3m1 0h2m1 0h1m-29 1h7m1 0h2m3 0h3m3 0h2m3 0h2"/></svg>
+        <h3 data-i18n="qrH">Последвайте ни във Facebook</h3>
+        <div class="qrbox" role="img" data-i18n-aria="qrLabel" aria-label="QR код към Facebook страницата на Oki döner"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#1d1a17" d="M2 2.5h7m1 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m7 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m2 0h1m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m-15 1h1m2 0h6m1 0h5m2 0h2m2 0h1m2 0h1m1 0h3m-26 1h3m1 0h2m6 0h1m1 0h4m2 0h2m1 0h2m-26 1h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m6 0h1m2 0h1m-27 1h2m5 0h1m1 0h3m2 0h1m1 0h2m1 0h1m5 0h1m2 0h1m-28 1h6m1 0h1m1 0h2m3 0h1m4 0h1m1 0h2m4 0h1m-27 1h2m1 0h1m3 0h1m2 0h5m5 0h1m1 0h5m-27 1h2m1 0h2m2 0h2m3 0h2m1 0h7m2 0h1m1 0h1m-29 1h2m1 0h1m1 0h1m1 0h3m2 0h1m3 0h1m2 0h1m1 0h4m1 0h1m1 0h1m-26 1h2m1 0h2m1 0h1m3 0h1m2 0h1m2 0h2m4 0h1m-26 1h1m1 0h4m3 0h2m1 0h1m1 0h3m1 0h3m3 0h1m1 0h2m-28 1h3m3 0h2m7 0h1m1 0h3m1 0h2m2 0h1m2 0h1m-29 1h2m1 0h1m4 0h1m1 0h2m1 0h1m4 0h1m2 0h6m-27 1h3m2 0h2m1 0h1m1 0h1m4 0h1m1 0h1m2 0h8m-20 1h1m1 0h7m1 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m3 0h2m1 0h6m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h7m1 0h1m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m3 0h3m3 0h1m1 0h1m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h1m8 0h1m2 0h3m1 0h2m1 0h1m-29 1h7m1 0h2m3 0h3m3 0h2m3 0h2"/></svg>
 </div>
-        <p>Сканирайте с камерата на телефона.</p>
-        <a class="btn fb" href="https://www.facebook.com/share/19qyFktWgw/" rel="noopener"><svg><use href="#i-fb"/></svg>Към страницата</a>
+        <p data-i18n="scan">Сканирайте с камерата на телефона.</p>
+        <a class="btn fb" href="https://www.facebook.com/share/19qyFktWgw/" rel="noopener"><svg><use href="#i-fb"/></svg><span data-i18n="toPage">Към страницата</span></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer><b>Oki Döner</b> · ул. Димитър Благоев 8, Крумовград · 088 341 1386</footer>
+<footer><b>Oki Döner</b> · <span data-i18n="footAddr">ул. Димитър Благоев 8, Крумовград</span> · 088 341 1386</footer>
 
 <script>
 {
+  // ---------- три езика: български, английски, турски ----------
+  const T = {
+    bg: {
+      title:'Oki Döner Крумовград', desc:'Oki Döner – пилешки дюнер в питка, палачинка, бокс и порция. ул. Димитър Благоев 8, Крумовград. Поръчки на 088 341 1386.',
+      navLabel:'Основна навигация', navMenu:'Меню', navPlace:'Заведението', navContact:'Контакти', call:'Обади се',
+      tag:'Ново място · ул. Димитър Благоев 8', h1a:'Пилешки дюнер', h1b:'в Крумовград',
+      lead:'В питка, в палачинка, в бокс или порция с картофки. Пресни зеленчуци от витрината, месо от шиша и обновен уютен салон.',
+      callNum:'Обади се: 088 341 1386', seeMenu:'Виж менюто',
+      f1:'Предварителни поръчки по телефона', f2:'Салон с маси', f3:'Център на Крумовград',
+      alt1:'Входът на Oki Döner с бели и златни балони', alt2:'Тезгяхът с шиша, пресните зеленчуци и менюто', alt3:'Салонът със зелена стена и дървен таван',
+      stampA:'Дюнер от', stampB:'3,50 €',
+      menuH:'Меню и цени', menuSub:'Всичко е с пилешко месо от шиша, пресни зеленчуци и сосове по избор.',
+      m1:'Пилешки дюнер в питка', m2:'Пилешки дюнер в палачинка', m3:'Пилешки дюнер бокс', m4:'Порция пилешки дюнер', m5:'Пържени картофки',
+      small:'Малък', large:'Голям', box:'Дюнер бокс', extra:'С повече месо', portion:'Порция', cheese:'Със сирене', nocheese:'Без сирене',
+      note:'Цените са в евро, както са на табелата в заведението.',
+      hurry:'Бързате?', hurryTxt:'Обадете се предварително и поръчката ви ще е готова, когато дойдете.',
+      galH:'Заведението', galSub:'Обновен салон, чист тезгях и витрина с пресни продукти.',
+      prev:'Предишна снимка', next:'Следваща снимка', galLabel:'Снимки от заведението',
+      alt4:'Салонът с кожени столове и дървени маси', alt5:'Изглед от входа към салона', alt6:'Фасадата на Oki Döner',
+      cap1:'Салонът', cap2:'Тезгяхът и шишът', cap3:'Изглед от входа', street:'ул. Димитър Благоев 8',
+      findH:'Как да ни намерите', addrL:'Адрес', addr:'ул. Димитър Благоев 8, 6900 Крумовград', maps:'Отвори в Google Maps',
+      hoursL:'Работно време', phoneL:'Телефон за поръчки', fbSub:'Новини, оферти и нови снимки',
+      qrH:'Последвайте ни във Facebook', qrLabel:'QR код към Facebook страницата на Oki döner', scan:'Сканирайте с камерата на телефона.', toPage:'Към страницата',
+      footAddr:'ул. Димитър Благоев 8, Крумовград', closed:'Затворено',
+      days:['Неделя','Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота'],
+      dayIn:['в неделя','в понеделник','във вторник','в сряда','в четвъртък','в петък','в събота'],
+      open:h=>`Отворено сега · до ${h}:00`, today:h=>`Затворено · отваря днес в ${h}:00`,
+      tomorrow:h=>`Затворено · отваря утре в ${h}:00`, later:(d,h)=>`Затворено · отваря ${d} в ${h}:00`
+    },
+    en: {
+      title:'Oki Döner Krumovgrad', desc:'Oki Döner – chicken döner in pita, wrap, box or plate. ul. Dimitar Blagoev 8, Krumovgrad. Orders: +359 88 341 1386.',
+      navLabel:'Main navigation', navMenu:'Menu', navPlace:'The place', navContact:'Contact', call:'Call us',
+      tag:'New location · ul. Dimitar Blagoev 8', h1a:'Chicken döner', h1b:'in Krumovgrad',
+      lead:'In a pita, in a wrap, in a box or as a plate with fries. Fresh vegetables from the counter, meat straight off the spit and a newly renovated, cosy dining room.',
+      callNum:'Call: 088 341 1386', seeMenu:'See the menu',
+      f1:'Pre-order by phone', f2:'Dine-in seating', f3:'Krumovgrad town centre',
+      alt1:'The entrance of Oki Döner with white and gold balloons', alt2:'The counter with the spit, fresh vegetables and the menu board', alt3:'The dining room with a green wall and wooden ceiling',
+      stampA:'Döner from', stampB:'€3.50',
+      menuH:'Menu & prices', menuSub:'Everything is made with chicken from the spit, fresh vegetables and your choice of sauces.',
+      m1:'Chicken döner in pita', m2:'Chicken döner wrap', m3:'Chicken döner box', m4:'Chicken döner plate', m5:'French fries',
+      small:'Small', large:'Large', box:'Döner box', extra:'Extra meat', portion:'Plate', cheese:'With cheese', nocheese:'Without cheese',
+      note:'Prices are in euros, as shown on the board in the shop.',
+      hurry:'In a hurry?', hurryTxt:'Call ahead and your order will be ready when you arrive.',
+      galH:'The place', galSub:'Renovated dining room, a clean counter and a display of fresh produce.',
+      prev:'Previous photo', next:'Next photo', galLabel:'Photos of the place',
+      alt4:'The dining room with leather chairs and wooden tables', alt5:'View from the entrance into the dining room', alt6:'The front of Oki Döner',
+      cap1:'Dining room', cap2:'The counter and the spit', cap3:'View from the entrance', street:'ul. Dimitar Blagoev 8',
+      findH:'Find us', addrL:'Address', addr:'ul. Dimitar Blagoev 8, 6900 Krumovgrad, Bulgaria', maps:'Open in Google Maps',
+      hoursL:'Opening hours', phoneL:'Phone for orders', fbSub:'News, offers and new photos',
+      qrH:'Follow us on Facebook', qrLabel:'QR code to the Oki döner Facebook page', scan:'Scan it with your phone camera.', toPage:'Go to the page',
+      footAddr:'ul. Dimitar Blagoev 8, Krumovgrad', closed:'Closed',
+      days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+      dayIn:['on Sunday','on Monday','on Tuesday','on Wednesday','on Thursday','on Friday','on Saturday'],
+      open:h=>`Open now · until ${h}:00`, today:h=>`Closed · opens today at ${h}:00`,
+      tomorrow:h=>`Closed · opens tomorrow at ${h}:00`, later:(d,h)=>`Closed · opens ${d} at ${h}:00`
+    },
+    tr: {
+      title:'Oki Döner Koşukavak', desc:'Oki Döner – pidede, dürümde, kutuda ve porsiyon tavuk döner. ul. Dimitar Blagoev 8, Koşukavak (Krumovgrad). Sipariş: 088 341 1386.',
+      navLabel:'Ana menü', navMenu:'Menü', navPlace:'Mekân', navContact:'İletişim', call:'Ara',
+      tag:'Yeni adres · ul. Dimitar Blagoev 8', h1a:'Tavuk döner', h1b:'Koşukavak’ta',
+      lead:'Pidede, dürümde, kutuda ya da patatesli porsiyon. Vitrinden taze sebzeler, şişten et ve yenilenmiş rahat bir salon.',
+      callNum:'Ara: 088 341 1386', seeMenu:'Menüye bak',
+      f1:'Telefonla önceden sipariş', f2:'Oturma salonu', f3:'Koşukavak merkezi',
+      alt1:'Beyaz ve altın balonlarla Oki Döner’in girişi', alt2:'Döner şişi, taze sebzeler ve menü tabelasıyla tezgâh', alt3:'Yeşil duvarlı ve ahşap tavanlı salon',
+      stampA:'Döner', stampB:'3,50 €’dan',
+      menuH:'Menü ve fiyatlar', menuSub:'Hepsi şişten tavuk eti, taze sebzeler ve dilediğiniz soslarla.',
+      m1:'Pidede tavuk döner', m2:'Tavuk dürüm', m3:'Kutu tavuk döner', m4:'Porsiyon tavuk döner', m5:'Patates kızartması',
+      small:'Küçük', large:'Büyük', box:'Kutu döner', extra:'Bol etli', portion:'Porsiyon', cheese:'Peynirli', nocheese:'Peynirsiz',
+      note:'Fiyatlar, dükkândaki tabelada olduğu gibi avro cinsindendir.',
+      hurry:'Acele mi ediyorsunuz?', hurryTxt:'Önceden arayın, geldiğinizde siparişiniz hazır olsun.',
+      galH:'Mekânımız', galSub:'Yenilenmiş salon, temiz tezgâh ve taze ürünlerle dolu vitrin.',
+      prev:'Önceki fotoğraf', next:'Sonraki fotoğraf', galLabel:'Mekândan fotoğraflar',
+      alt4:'Deri sandalyeler ve ahşap masalarla salon', alt5:'Girişten salona görünüm', alt6:'Oki Döner’in ön cephesi',
+      cap1:'Salon', cap2:'Tezgâh ve döner şişi', cap3:'Girişten görünüm', street:'ul. Dimitar Blagoev 8',
+      findH:'Bizi nasıl bulursunuz', addrL:'Adres', addr:'ul. Dimitar Blagoev 8, 6900 Koşukavak (Krumovgrad)', maps:'Google Haritalar’da aç',
+      hoursL:'Çalışma saatleri', phoneL:'Sipariş telefonu', fbSub:'Haberler, kampanyalar ve yeni fotoğraflar',
+      qrH:'Bizi Facebook’ta takip edin', qrLabel:'Oki döner Facebook sayfasına QR kod', scan:'Telefonunuzun kamerasıyla okutun.', toPage:'Sayfaya git',
+      footAddr:'ul. Dimitar Blagoev 8, Koşukavak', closed:'Kapalı',
+      days:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],
+      dayIn:['pazar','pazartesi','salı','çarşamba','perşembe','cuma','cumartesi'],
+      open:h=>`Şu an açık · ${h}:00’e kadar`, today:h=>`Kapalı · bugün ${h}:00’da açılıyor`,
+      tomorrow:h=>`Kapalı · yarın ${h}:00’da açılıyor`, later:(d,h)=>`Kapalı · ${d} ${h}:00’da açılıyor`
+    }
+  };
+
+  // менюто: имената идват от речника, цените са общи
   const menu = [
-    {t:'Пилешки дюнер в питка', r:[['Малък','3,50'],['Голям','4,00']]},
-    {t:'Пилешки дюнер в палачинка', r:[['Малък','3,50'],['Голям','4,00']]},
-    {t:'Пилешки дюнер бокс', r:[['Дюнер бокс','4,00'],['С повече месо','4,50']]},
-    {t:'Порция пилешки дюнер', r:[['Порция','6,00']]},
-    {t:'Пържени картофки', r:[['Със сирене','3,50'],['Без сирене','3,00']]}
+    {t:'m1', r:[['small','3,50'],['large','4,00']]},
+    {t:'m2', r:[['small','3,50'],['large','4,00']]},
+    {t:'m3', r:[['box','4,00'],['extra','4,50']]},
+    {t:'m4', r:[['portion','6,00']]},
+    {t:'m5', r:[['cheese','3,50'],['nocheese','3,00']]}
   ];
   document.getElementById('boards').innerHTML = menu.map(m =>
-    `<article class="card"><h3>${m.t}</h3>${m.r.map(([n,p]) =>
-      `<div class="row"><span>${n}</span><span class="price">${p} €</span></div>`).join('')}</article>`).join('');
+    `<article class="card"><h3 data-i18n="${m.t}"></h3>${m.r.map(([n,p]) =>
+      `<div class="row"><span data-i18n="${n}"></span><span class="price" data-price="${p}">${p} €</span></div>`).join('')}</article>`).join('');
 
   // работно време: подчертава днешния ден и показва дали е отворено сега (часът в България)
   const H = {1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,18],0:null};
-  const names = ['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
+  let lang = 'bg';
   const sofia = () => {
     const p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sofia',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
     const g = t => p.find(x => x.type === t).value;
     return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), h:+g('hour') + +g('minute')/60};
   };
   const paintHours = () => {
+    const L = T[lang];
     let n; try { n = sofia(); } catch(_) { const x = new Date(); n = {d:x.getDay(), h:x.getHours()+x.getMinutes()/60}; }
     document.querySelectorAll('#hours li').forEach(li => li.classList.toggle('today', +li.dataset.d === n.d));
     const st = document.getElementById('status'), txt = st.querySelector('span'), today = H[n.d];
     let open = today && n.h >= today[0] && n.h < today[1], msg;
-    if (open) msg = `Отворено сега · до ${today[1]}:00`;
-    else if (today && n.h < today[0]) msg = `Затворено · отваря днес в ${today[0]}:00`;
+    if (open) msg = L.open(today[1]);
+    else if (today && n.h < today[0]) msg = L.today(today[0]);
     else { let k = 1; while (!H[(n.d + k) % 7]) k++; const d = (n.d + k) % 7;
-      msg = `Затворено · отваря ${k === 1 ? 'утре' : 'в ' + names[d]} в ${H[d][0]}:00`; }
+      msg = k === 1 ? L.tomorrow(H[d][0]) : L.later(L.dayIn[d], H[d][0]); }
     txt.textContent = msg; st.classList.toggle('off', !open); st.hidden = false;
   };
-  paintHours(); setInterval(paintHours, 60000);
+
+  const setLang = (l, save) => {
+    if (!T[l]) l = 'bg';
+    lang = l; const L = T[l];
+    document.documentElement.lang = l;
+    document.title = L.title;
+    const md = document.querySelector('meta[name=description]'); if (md) md.content = L.desc;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (/^d[0-6]$/.test(k)) el.textContent = L.days[+k[1]];
+      else if (L[k] != null) el.textContent = L[k];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = L[el.dataset.i18nAlt]; if (v) el.alt = v; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = L[el.dataset.i18nAria]; if (v) el.setAttribute('aria-label', v); });
+    // цени: 3,50 € на български и турски, €3.50 на английски
+    document.querySelectorAll('[data-price]').forEach(el => {
+      const p = el.dataset.price; el.textContent = l === 'en' ? '€' + p.replace(',', '.') : p + ' €';
+    });
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    paintHours();
+    if (save) { try { localStorage.setItem('oki-lang', l); } catch(_) {} }
+  };
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+  // езикът: запазеният избор, иначе езикът на телефона (турски → TR, български → BG, друг → EN)
+  let start = null;
+  try { start = localStorage.getItem('oki-lang'); } catch(_) {}
+  if (!start) {
+    const nl = (navigator.languages && navigator.languages[0] || navigator.language || 'bg').toLowerCase();
+    start = nl.startsWith('tr') ? 'tr' : nl.startsWith('bg') ? 'bg' : 'en';
+  }
+  setLang(start, false);
+  setInterval(paintHours, 60000);
 
   const gal = document.getElementById('gal');
   const step = dir => {
@@ -372,12 +504,12 @@ html.fx .tilt.rolling .glare{opacity:.6}
 
   var KEY = 'rado-tilt-dismissed';
   try { if (localStorage.getItem(KEY)) return; } catch(_){}
-  function label(){ return document.documentElement.lang === 'bg' ? 'Наклони телефона — включи ефекта' : 'Tilt your phone — enable effect'; }
+  function label(){ var l = document.documentElement.lang; return l === 'bg' ? 'Наклони телефона — включи ефекта' : l === 'tr' ? 'Telefonu eğin — efekti açın' : 'Tilt your phone — enable effect'; }
   btn = document.createElement('div');
   btn.className = 'tilt-ask';
   btn.innerHTML = '<button type="button" class="go"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2" transform="rotate(-14 12 12)"/><path d="M3 9.5c-.8 1.7-.8 3.3 0 5M21 9.5c.8 1.7.8 3.3 0 5"/></svg><span></span></button><button type="button" class="x">×</button>';
   var span = btn.querySelector('span'), x = btn.querySelector('.x');
-  function relabel(){ span.textContent = label(); x.setAttribute('aria-label', document.documentElement.lang === 'bg' ? 'Затвори' : 'Close'); }
+  function relabel(){ span.textContent = label(); var l = document.documentElement.lang; x.setAttribute('aria-label', l === 'bg' ? 'Затвори' : l === 'tr' ? 'Kapat' : 'Close'); }
   relabel();
   new MutationObserver(relabel).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
   x.addEventListener('click', function(){ try { localStorage.setItem(KEY, '1'); } catch(_){} btn.remove(); });
