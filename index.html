@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oki Döner Крумовград</title>
+<meta name="description" content="Oki Döner – пилешки дюнер в питка, палачинка, бокс и порция. ул. Димитър Благоев 8, Крумовград. Поръчки на 088 341 1386.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: топъл, апетитен, квартален – като добре направена табела над тезгяха
+   IDEA: менюто над касата – тъмна дъска с оранжеви полета и бели табелки с цени
+   PICTURE: истинската витрина с балоните + тезгяхът с шиша, наредени като колаж
+   COLOUR and TYPE: бяло, зелено от стената в салона, оранжево и жълто от логото; Roboto Slab + Rubik
+   LAYOUT: заглавие и бутон за обаждане, колаж, меню-дъска, галерия, контакти с QR */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1a17;--soft:#5e554c;--green:#3d5a3a;--green2:#e9efe6;--orange:#e5701e;--yellow:#f3b52c;--brown:#5a2f17;--wood:#f4e6d3;--board:#221d1a;--line:#e7ddd0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,44px);color:var(--brown)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px "Roboto Slab",serif;color:var(--brown)}
+.logo i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f59a4a,var(--orange) 55%,#a84b10);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);display:grid;place-items:center;font:800 15px "Roboto Slab";color:#fff;font-style:normal}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;color:var(--soft)}
+nav a:hover{background:var(--wood);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,nav a:focus-visible,.arrow:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.call{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(229,112,30,.35)}
+.ghost{border-color:var(--green);color:var(--green)}
+.bar .call{min-height:44px;padding:8px 18px}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--green2),#fff 85%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--brown);font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px}
+.hero h1{font-size:clamp(38px,5.6vw,60px);color:var(--brown);margin:18px 0 14px}
+.hero h1 span{display:block;color:var(--green)}
+.lead{font-size:18px;color:var(--soft);max-width:34em;margin:0 0 24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.facts li{display:flex;gap:8px;align-items:center}
+.facts svg{width:18px;height:18px;color:var(--orange);flex:none}
+.collage{position:relative;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.collage figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(61,90,58,.22)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c1{grid-row:span 2;aspect-ratio:3/4.1}
+.c2{aspect-ratio:4/3.3}
+.c3{aspect-ratio:4/3.3}
+.stamp{position:absolute;left:-14px;bottom:22px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 10px 28px rgba(0,0,0,.14);font-size:14px;line-height:1.3}
+.stamp b{display:block;font:800 26px "Roboto Slab";color:var(--orange)}
+
+/* menu board */
+.menu{background:var(--board);color:#fff;position:relative}
+.menu h2{color:#fff}
+.mhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.mhead p{margin:0;color:#d9cfc4;max-width:30em}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.card{background:linear-gradient(170deg,#ef8a3a,var(--orange) 40%,#c65a12);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.card h3{font-size:20px;color:#fff;min-height:2.2em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500}
+.price{background:#fff;color:var(--ink);border-radius:8px;padding:4px 10px;font:700 17px "Roboto Slab";white-space:nowrap}
+.note{margin:22px 0 0;color:#cfc4b8;font-size:15px}
+.order{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;background:#fff;color:var(--ink);border-radius:20px;padding:20px 24px}
+.order p{margin:0;flex:1 1 260px;font-size:17px}
+.order strong{color:var(--brown)}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,340px);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--wood)}
+.gal img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:15px;color:var(--soft)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.ghead p{margin:8px 0 0;color:var(--soft)}
+.arrows{display:flex;gap:8px;flex:none}
+.arrow{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--brown)}
+.arrow:hover{border-color:var(--orange)}
+
+/* contacts */
+.contact{background:var(--wood)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.info{background:#fff;border-radius:22px;padding:clamp(20px,3vw,34px)}
+.info h2{margin-bottom:20px}
+.line{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.line:first-of-type{border-top:0}
+.line svg{width:24px;height:24px;color:var(--orange);flex:none;margin-top:2px}
+.line small{display:block;color:var(--soft);font-size:14px}
+.line a,.line span.v{font-weight:600;font-size:18px;text-decoration:none}
+.line a:hover{color:var(--orange)}
+.qr{background:var(--green);color:#fff;border-radius:22px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.qr h3{font-size:24px}
+.qr p{margin:0;color:#dfe8dc}
+.qrbox{background:#fff;border-radius:18px;padding:14px;width:min(100%,240px)}
+.qrbox svg{display:block;width:100%;height:auto}
+.fb{background:#fff;color:var(--green)}
+footer{background:var(--board);color:#cfc4b8;text-align:center;padding:26px 16px;font-size:14px}
+footer b{color:#fff}
+
+/* hours */
+.status{display:inline-flex;align-items:center;gap:8px;margin-left:8px;font-weight:600;font-size:15px;color:var(--green)}
+.status i{width:10px;height:10px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 4px rgba(47,158,68,.18)}
+.status.off{color:#a33a12}.status.off i{background:#c2410c;box-shadow:0 0 0 4px rgba(194,65,12,.16)}
+.hours{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:16px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:4px 10px;border-radius:8px}
+.hours li b{font-weight:600;white-space:nowrap}
+.hours li.today{background:var(--wood);font-weight:600}
+.hours li.closed b{color:#a33a12}
+
+/* ===================== WEBGL ВАРИАНТ: плочки от тезгяха ===================== */
+#gl-tiles{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}
+html.webgl{background:#fff}
+html.webgl body{background:transparent}
+/* снимките отзад се виждат; само там, където има текст директно върху фона, леко го избелваме */
+html.webgl .hero{background:none}
+html.webgl .hero h1,html.webgl .lead,html.webgl .facts,html.webgl .status{text-shadow:0 0 3px #fff,0 0 14px #fff,0 0 26px rgba(255,255,255,.9)}
+html.webgl .lead,html.webgl .facts{color:#3f3832}
+html.webgl .menu{background:rgba(34,29,26,.84)}
+html.webgl .contact{background:rgba(244,230,211,.45)}
+html.webgl .ghead>div{background:rgba(255,255,255,.78);border-radius:16px;padding:10px 16px;margin:-10px -16px}
+
+:root{--tilt-shadow:rgba(90,47,23,.24);--tilt-edge:rgba(90,47,23,.06)}
+/* ===================== 3D КАРТИ (изпъкване) ===================== */
+html.fx .tilt{position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+html.fx .tilt.tilting,html.fx .tilt.rolling{
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px)) scale(var(--sc,1))}
+html.fx .tilt.tilting{transform-style:preserve-3d;--lift:-8px;--sc:1.015;z-index:2;
+  transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease;
+  box-shadow:var(--sx,0px) calc(var(--sy,0px) + 28px) 50px -14px var(--tilt-shadow),0 2px 6px rgba(0,0,0,.05)}
+html.fx .tilt h3,html.fx .tilt h2,html.fx .tilt .price,html.fx .tilt .qrbox{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html.fx .tilt.tilting h3,html.fx .tilt.tilting h2{transform:translateZ(30px)}
+html.fx .tilt.tilting .price,html.fx .tilt.tilting .qrbox{transform:translateZ(40px)}
+html.fx .tilt .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.42),rgba(255,255,255,0) 42%,var(--tilt-edge) 100%)}
+html.fx .tilt.tilting .glare{opacity:1}
+html.fx .tilt.rolling .glare{opacity:.6}
+/* ===================== НАКЛОН НА ТЕЛЕФОНА ===================== */
+.tilt-ask{position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:stretch;
+  background:#1d1a17;color:#fff;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);animation:tiltAskIn .5s cubic-bezier(.2,.7,.2,1) both;max-width:calc(100vw - 24px)}
+.tilt-ask button{font:600 14px/1.2 inherit;font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+.tilt-ask .go{display:flex;align-items:center;gap:8px;padding:0 6px 0 16px;text-align:left}
+.tilt-ask .x{width:44px;font-size:20px;opacity:.7}
+.tilt-ask button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:999px}
+@keyframes tiltAskIn{from{opacity:0;transform:translateY(12px)}}
+
+@media(max-width:860px){
+  .hgrid,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .stamp{left:10px}
+}
+@media(max-width:600px){
+  nav{display:none}
+  .bar .call span{display:none}
+  .bar .call{padding:8px 14px;margin-left:auto}
+  .collage{gap:10px}
+  .ghead .arrows{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V14h2.8v8z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.6 2.1-1 1.7L11 13.5V6h2z"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path fill="currentColor" d="M5 10h14a2 2 0 0 1 2 2v3H3v-3a2 2 0 0 1 2-2zm1-6h12v5H6zM4 16h2v4H4zm14 0h2v4h-2z"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top"><i>O</i>Oki Döner</a>
+    <nav aria-label="Основна навигация">
+      <a href="#menu">Меню</a>
+      <a href="#gallery">Заведението</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg><span>Обади се</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band hero" data-bg="0">
+    <div class="wrap hgrid">
+      <div>
+        <span class="tag">Ново място · ул. Димитър Благоев 8</span><span class="status" id="status" hidden><i></i><span></span></span>
+        <h1>Пилешки дюнер<span>в Крумовград</span></h1>
+        <p class="lead">В питка, в палачинка, в бокс или порция с картофки. Пресни зеленчуци от витрината, месо от шиша и обновен уютен салон.</p>
+        <div class="ctas">
+          <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg>Обади се: 088 341 1386</a>
+          <a class="btn ghost" href="#menu">Виж менюто</a>
+        </div>
+        <ul class="facts">
+          <li><svg><use href="#i-bag"/></svg>Предварителни поръчки по телефона</li>
+          <li><svg><use href="#i-seat"/></svg>Салон с маси</li>
+          <li><svg><use href="#i-pin"/></svg>Център на Крумовград</li>
+        </ul>
+      </div>
+      <div class="collage">
+        <figure class="c1"><img data-tex="0" src="img/front.jpg" alt="Входът на Oki Döner с бели и златни балони" width="1050" height="1400"></figure>
+        <figure class="c2"><img data-tex="1" src="img/counter.jpg" alt="Тезгяхът с шиша, пресните зеленчуци и менюто" width="1400" height="1050"></figure>
+        <figure class="c3"><img data-tex="3" src="img/inside2.jpg" alt="Салонът със зелена стена и дървен таван" width="1050" height="1400"></figure>
+        <div class="stamp">Дюнер от<b>3,50 €</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band menu" id="menu" data-bg="1">
+    <div class="wrap">
+      <div class="mhead">
+        <h2>Меню и цени</h2>
+        <p>Всичко е с пилешко месо от шиша, пресни зеленчуци и сосове по избор.</p>
+      </div>
+      <div class="boards" id="boards"></div>
+      <p class="note">Цените са в евро, както са на табелата в заведението.</p>
+      <div class="order">
+        <p><strong>Бързате?</strong> Обадете се предварително и поръчката ви ще е готова, когато дойдете.</p>
+        <a class="btn call" href="tel:+359883411386"><svg><use href="#i-phone"/></svg>088 341 1386</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="gallery" data-bg="2">
+    <div class="wrap">
+      <div class="ghead">
+        <div>
+          <h2>Заведението</h2>
+          <p>Обновен салон, чист тезгях и витрина с пресни продукти.</p>
+        </div>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Предишна снимка">‹</button>
+          <button class="arrow" id="next" aria-label="Следваща снимка">›</button>
+        </div>
+      </div>
+      <div class="gal" id="gal" tabindex="0" aria-label="Снимки от заведението">
+        <figure><img data-tex="2" src="img/inside1.jpg" alt="Салонът с кожени столове и дървени маси" loading="lazy" width="1050" height="1400"><figcaption>Салонът</figcaption></figure>
+        <figure><img src="img/counter.jpg" alt="Тезгяхът и шишът" loading="lazy" width="1400" height="1050"><figcaption>Тезгяхът и шишът</figcaption></figure>
+        <figure><img src="img/inside2.jpg" alt="Изглед от входа към салона" loading="lazy" width="1050" height="1400"><figcaption>Изглед от входа</figcaption></figure>
+        <figure><img src="img/front.jpg" alt="Фасадата на Oki Döner" loading="lazy" width="1050" height="1400"><figcaption>ул. Димитър Благоев 8</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" data-bg="3">
+    <div class="wrap cgrid">
+      <div class="info">
+        <h2>Как да ни намерите</h2>
+        <div class="line"><svg><use href="#i-pin"/></svg><div><small>Адрес</small><a href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%8A%D1%80+%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B5%D0%B2+8%2C+6900+%D0%9A%D1%80%D1%83%D0%BC%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4" rel="noopener">ул. Димитър Благоев 8, 6900 Крумовград</a><small>Отвори в Google Maps</small></div></div>
+        <div class="line"><svg><use href="#i-clock"/></svg><div style="flex:1"><small>Работно време</small>
+          <ul class="hours" id="hours">
+            <li data-d="1"><span>Понеделник</span><b>8:00 – 20:00</b></li>
+            <li data-d="2"><span>Вторник</span><b>8:00 – 20:00</b></li>
+            <li data-d="3"><span>Сряда</span><b>8:00 – 20:00</b></li>
+            <li data-d="4"><span>Четвъртък</span><b>8:00 – 20:00</b></li>
+            <li data-d="5"><span>Петък</span><b>8:00 – 20:00</b></li>
+            <li data-d="6"><span>Събота</span><b>9:00 – 19:00</b></li>
+            <li data-d="0" class="closed"><span>Неделя</span><b>Затворено</b></li>
+          </ul></div></div>
+        <div class="line"><svg><use href="#i-phone"/></svg><div><small>Телефон за поръчки</small><a href="tel:+359883411386">088 341 1386</a></div></div>
+        <div class="line"><svg><use href="#i-fb"/></svg><div><small>Facebook</small><a href="https://www.facebook.com/share/19qyFktWgw/" rel="noopener">Oki döner</a><small>Новини, оферти и нови снимки</small></div></div>
+      </div>
+      <div class="qr">
+        <h3>Последвайте ни във Facebook</h3>
+        <div class="qrbox" role="img" aria-label="QR код към Facebook страницата на Oki döner"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#1d1a17" d="M2 2.5h7m1 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m7 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m2 0h1m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m-15 1h1m2 0h6m1 0h5m2 0h2m2 0h1m2 0h1m1 0h3m-26 1h3m1 0h2m6 0h1m1 0h4m2 0h2m1 0h2m-26 1h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m6 0h1m2 0h1m-27 1h2m5 0h1m1 0h3m2 0h1m1 0h2m1 0h1m5 0h1m2 0h1m-28 1h6m1 0h1m1 0h2m3 0h1m4 0h1m1 0h2m4 0h1m-27 1h2m1 0h1m3 0h1m2 0h5m5 0h1m1 0h5m-27 1h2m1 0h2m2 0h2m3 0h2m1 0h7m2 0h1m1 0h1m-29 1h2m1 0h1m1 0h1m1 0h3m2 0h1m3 0h1m2 0h1m1 0h4m1 0h1m1 0h1m-26 1h2m1 0h2m1 0h1m3 0h1m2 0h1m2 0h2m4 0h1m-26 1h1m1 0h4m3 0h2m1 0h1m1 0h3m1 0h3m3 0h1m1 0h2m-28 1h3m3 0h2m7 0h1m1 0h3m1 0h2m2 0h1m2 0h1m-29 1h2m1 0h1m4 0h1m1 0h2m1 0h1m4 0h1m2 0h6m-27 1h3m2 0h2m1 0h1m1 0h1m4 0h1m1 0h1m2 0h8m-20 1h1m1 0h7m1 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m3 0h2m1 0h6m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h7m1 0h1m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m3 0h3m3 0h1m1 0h1m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h1m8 0h1m2 0h3m1 0h2m1 0h1m-29 1h7m1 0h2m3 0h3m3 0h2m3 0h2"/></svg>
+</div>
+        <p>Сканирайте с камерата на телефона.</p>
+        <a class="btn fb" href="https://www.facebook.com/share/19qyFktWgw/" rel="noopener"><svg><use href="#i-fb"/></svg>Към страницата</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><b>Oki Döner</b> · ул. Димитър Благоев 8, Крумовград · 088 341 1386</footer>
+
+<script>
+{
+  const menu = [
+    {t:'Пилешки дюнер в питка', r:[['Малък','3,50'],['Голям','4,00']]},
+    {t:'Пилешки дюнер в палачинка', r:[['Малък','3,50'],['Голям','4,00']]},
+    {t:'Пилешки дюнер бокс', r:[['Дюнер бокс','4,00'],['С повече месо','4,50']]},
+    {t:'Порция пилешки дюнер', r:[['Порция','6,00']]},
+    {t:'Пържени картофки', r:[['Със сирене','3,50'],['Без сирене','3,00']]}
+  ];
+  document.getElementById('boards').innerHTML = menu.map(m =>
+    `<article class="card"><h3>${m.t}</h3>${m.r.map(([n,p]) =>
+      `<div class="row"><span>${n}</span><span class="price">${p} €</span></div>`).join('')}</article>`).join('');
+
+  // работно време: подчертава днешния ден и показва дали е отворено сега (часът в България)
+  const H = {1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[9,19],0:null};
+  const names = ['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
+  const sofia = () => {
+    const p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sofia',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+    const g = t => p.find(x => x.type === t).value;
+    return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), h:+g('hour') + +g('minute')/60};
+  };
+  const paintHours = () => {
+    let n; try { n = sofia(); } catch(_) { const x = new Date(); n = {d:x.getDay(), h:x.getHours()+x.getMinutes()/60}; }
+    document.querySelectorAll('#hours li').forEach(li => li.classList.toggle('today', +li.dataset.d === n.d));
+    const st = document.getElementById('status'), txt = st.querySelector('span'), today = H[n.d];
+    let open = today && n.h >= today[0] && n.h < today[1], msg;
+    if (open) msg = `Отворено сега · до ${today[1]}:00`;
+    else if (today && n.h < today[0]) msg = `Затворено · отваря днес в ${today[0]}:00`;
+    else { let k = 1; while (!H[(n.d + k) % 7]) k++; const d = (n.d + k) % 7;
+      msg = `Затворено · отваря ${k === 1 ? 'утре' : 'в ' + names[d]} в ${H[d][0]}:00`; }
+    txt.textContent = msg; st.classList.toggle('off', !open); st.hidden = false;
+  };
+  paintHours(); setInterval(paintHours, 60000);
+
+  const gal = document.getElementById('gal');
+  const step = dir => {
+    const f = gal.querySelector('figure');
+    gal.scrollBy({left: dir * (f.offsetWidth + 16), behavior: 'smooth'});
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+}
+</script>
+<script>/* ---------- Наклон на телефона (жироскоп) ----------
+   Публикува window.RadoTilt = { on, x, y } — наклон спрямо това как държиш телефона
+   (x: наляво/надясно, y: напред/назад, от -1 до 1) и събитие "radotilt".
+   Базата бавно се нагласява, така че ефектът реагира на промяната в наклона.
+   На iPhone браузърът иска разрешение, затова се показва малък бутон. */
+(function(){
+  'use strict';
+  var T = window.RadoTilt = { on:false, x:0, y:0 };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (reduce || !touch || !('DeviceOrientationEvent' in window)) return;
+
+  var bx = null, by = 0, sx = 0, sy = 0, lastT = 0, RANGE = 22;
+  function angle(){
+    var a = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (window.orientation || 0);
+    return ((a % 360) + 360) % 360;
+  }
+  function onOrient(e){
+    if (e.beta == null || e.gamma == null) return;
+    var a = angle(), gx, gy;
+    if (a === 90){ gx = e.beta; gy = -e.gamma; }
+    else if (a === 270){ gx = -e.beta; gy = e.gamma; }
+    else { gx = e.gamma; gy = e.beta; }
+    var now = performance.now(), dt = lastT ? Math.min(.1, (now - lastT) / 1000) : .016; lastT = now;
+    if (bx === null){ bx = gx; by = gy; }
+    var k = Math.min(1, dt * .45);            // базата догонва за ~2 секунди
+    bx += (gx - bx) * k; by += (gy - by) * k;
+    var tx = Math.max(-1, Math.min(1, (gx - bx) / RANGE));
+    var ty = Math.max(-1, Math.min(1, (gy - by) / RANGE));
+    sx += (tx - sx) * .25; sy += (ty - sy) * .25;
+    T.x = sx; T.y = sy;
+    if (!T.on){ T.on = true; if (btn){ btn.remove(); btn = null; } }
+    window.dispatchEvent(new Event('radotilt'));
+  }
+  function listen(){ addEventListener('deviceorientation', onOrient, { passive:true }); }
+
+  var btn = null;
+  listen();                                   // Android и повечето браузъри: работи директно
+  var needsAsk = typeof DeviceOrientationEvent.requestPermission === 'function';
+  if (!needsAsk) return;
+
+  var KEY = 'rado-tilt-dismissed';
+  try { if (localStorage.getItem(KEY)) return; } catch(_){}
+  function label(){ return document.documentElement.lang === 'bg' ? 'Наклони телефона — включи ефекта' : 'Tilt your phone — enable effect'; }
+  btn = document.createElement('div');
+  btn.className = 'tilt-ask';
+  btn.innerHTML = '<button type="button" class="go"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2" transform="rotate(-14 12 12)"/><path d="M3 9.5c-.8 1.7-.8 3.3 0 5M21 9.5c.8 1.7.8 3.3 0 5"/></svg><span></span></button><button type="button" class="x">×</button>';
+  var span = btn.querySelector('span'), x = btn.querySelector('.x');
+  function relabel(){ span.textContent = label(); x.setAttribute('aria-label', document.documentElement.lang === 'bg' ? 'Затвори' : 'Close'); }
+  relabel();
+  new MutationObserver(relabel).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+  x.addEventListener('click', function(){ try { localStorage.setItem(KEY, '1'); } catch(_){} btn.remove(); });
+  btn.querySelector('.go').addEventListener('click', function(){
+    DeviceOrientationEvent.requestPermission().then(function(r){
+      if (r !== 'granted') { try { localStorage.setItem(KEY, '1'); } catch(_){} }
+      btn.remove();
+    }).catch(function(){ btn.remove(); });
+  });
+  // бутонът е нужен само ако няма данни без разрешение (iPhone)
+  setTimeout(function(){ if (!T.on && btn) document.body.appendChild(btn); }, 1800);
+})();
+</script>
+<script>/* ---------- WebGL: снимките на заведението + плочките от тезгяха ----------
+   • Най-отдолу е снимка от Oki Döner, избелена, за да се чете текстът. Тя се
+     сменя плавно според секцията: фасадата, тезгяхът, салонът.
+   • Снимката е „далеч“, а плочките са „близо“: при наклон на телефона (или
+     движение на мишката) снимката се плъзга в едната посока, а плочките в
+     другата, затова наклонът се усеща като дълбочина.
+   • Над снимката е мозайката от бели и черни триъгълни плочки, като тези зад
+     шиша. Бавно минаващи оранжеви и жълти петна от логото ги оцветяват.
+   • Под мишката/пръста има лупа: снимката се вижда ясно и увеличена, а
+     плочките стават релефно стъкло. При наклон на телефона лупата се търкаля.
+   • Без WebGL или при prefers-reduced-motion сайтът изглежда както преди. */
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  var cv = document.createElement('canvas');
+  cv.id = 'gl-tiles'; cv.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(cv, document.body.firstChild);
+  var gl = cv.getContext('webgl', { antialias:false, alpha:true, premultipliedAlpha:true, powerPreference:'low-power' });
+  if (!gl){ cv.remove(); return; }
+
+  var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs = [
+  'precision highp float;',
+  'uniform vec2 uRes; uniform float uDpr; uniform float uTime;',
+  'uniform vec2 uMouse; uniform vec2 uLight; uniform float uLens; uniform float uR; uniform vec3 uSq; uniform vec2 uLdir;',
+  'uniform sampler2D uT0, uT1, uT2, uT3; uniform vec2 uS0, uS1, uS2, uS3; uniform vec4 uW; uniform vec2 uPar;',
+  'const vec3 BG = vec3(1.,1.,1.);',            // бяло
+  'const vec3 TILE = vec3(.925,.918,.906);',    // светла плочка
+  'const vec3 BRAND = vec3(.898,.439,.118);',   // оранжево #e5701e
+  'const vec3 AMBER = vec3(.953,.710,.173);',   // жълто #f3b52c
+  'const vec3 INK = vec3(.114,.102,.090);',     // черна плочка #1d1a17
+  'const vec3 EDGE = vec3(.976,.800,.620);',    // светло оранжев ръб
+  'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
+  'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);',
+  '  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }',
+  'float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<3;i++){ v+=a*noise(p); p=p*2.02+11.3; a*=.5; } return v; }',
+  'vec4 over(vec4 d, vec3 c, float a){ return vec4(c*a + d.rgb*(1.-a), a + d.a*(1.-a)); }',
+  // снимката покрива екрана с резерв 18%, за да има накъде да се плъзга
+  'vec3 cover(sampler2D t, vec2 s, vec2 p, vec2 V){',
+  '  float k = max(V.x / s.x, V.y / s.y) * 1.18;',
+  '  vec2 uv = (p - V * .5) / (s * k) + .5;',
+  '  return texture2D(t, clamp(uv, .001, .999)).rgb; }',
+  'vec3 photo(vec2 p, vec2 V){',
+  '  vec3 c = vec3(0.); float w = 0.;',
+  '  if (uW.x > .004){ c += uW.x * cover(uT0, uS0, p, V); w += uW.x; }',
+  '  if (uW.y > .004){ c += uW.y * cover(uT1, uS1, p, V); w += uW.y; }',
+  '  if (uW.z > .004){ c += uW.z * cover(uT2, uS2, p, V); w += uW.z; }',
+  '  if (uW.w > .004){ c += uW.w * cover(uT3, uS3, p, V); w += uW.w; }',
+  '  return c + BG * max(0., 1. - w); }',
+  'void main(){',
+  '  float px = 1./uDpr;',
+  '  vec2 V = uRes / uDpr;',
+  '  vec2 v = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;',
+  '  vec2 dm = v - uMouse;',
+  '  float sa = dot(dm, uSq.xy);',
+  '  vec2 dq = uSq.xy * (sa / uSq.z) + (dm - uSq.xy * sa) * sqrt(uSq.z);',
+  '  float rr = length(dq), R = uR, f = min(rr / R, 1.);',
+  '  float inside = uLens > .01 ? 1. - smoothstep(R - 2., R, rr) : 0.;',
+  '  float mag = mix(1., .5 + .5*f*f, uLens * step(rr, R));',
+  '  vec2 g = uMouse + dm * mag;',
+  '  vec3 dn = normalize(vec3(dq / R * 1.15, sqrt(max(1. - f*f, 0.)) + .05));',
+  '  vec3 Ld = normalize(vec3(uLdir, .66));',
+  // далечен план: снимката, избелена; в лупата — ясна, увеличена и леко пречупена
+  '  vec2 refr = dn.xy * 14. * uLens;',
+  '  vec3 ph = photo(mix(v, g - refr, inside) + uPar, V);',
+  '  float vig = smoothstep(.95, .2, length((v / V - .5) * vec2(1., .8)));',
+  '  float wash = mix(.5 - vig * .1, .06, inside * uLens);',
+  '  vec4 o = vec4(mix(ph, BG, wash), 1.);',
+  '  if (inside > 0.){',
+  '    float ds = (dot(dn, Ld) - Ld.z) * uLens;',
+  '    o = over(o, vec3(1.), inside * clamp(ds*.9, 0., .45));',
+  '    o = over(o, INK, inside * clamp(-ds*.5, 0., .18));',
+  '  }',
+  // близък план: триъгълна мозайка, страна 44px; плъзга се обратно на снимката
+  '  const float S3 = 1.7320508;',
+  '  float cell = 44.;',
+  '  vec2 gt = g - uPar * .35;',
+  '  vec2 q = vec2(gt.x - gt.y / S3, gt.y * 2. / S3) / cell;',
+  '  vec2 id = floor(q), fq = fract(q);',
+  '  float up = step(1., fq.x + fq.y);',
+  '  vec2 ff = mix(fq, 1. - fq, up);',
+  '  float hpx = cell * S3 * .5;',
+  '  float dp = min(min(ff.x, ff.y), 1. - ff.x - ff.y) * hpx;',
+  '  vec2 cq = id + mix(vec2(1./3.), vec2(2./3.), up);',
+  '  vec2 cpx = vec2(cq.x + cq.y * .5, cq.y * S3 * .5) * cell;',
+  '  vec2 lc = gt - cpx;',
+  '  float tid = hash(id * 2. + up * 7.13);',
+  '  float t = uTime;',
+  '  float warm = smoothstep(.48, .78, fbm(cpx / 420. + vec2(t*.025, -t*.018)));',
+  '  float amber = smoothstep(.5, .8, fbm(cpx / 360. - vec2(t*.02, t*.015) + 9.));',
+  '  float grow = 1. + .5 * (1. - f*f) * uLens * step(rr, R);',
+  '  float gap = mix(3.4, 1.4, clamp((grow - 1.) * 2., 0., 1.));',
+  '  float cov = smoothstep(gap - px*mag, gap + px*mag, dp);',
+  '  float dark = step(.6, tid);',
+  '  vec3 tc = mix(TILE, INK, dark * .8);',
+  '  tc = mix(tc, BRAND, warm * .5);',
+  '  tc = mix(tc, AMBER, amber * (1. - warm) * .55);',
+  '  float al = .16 + dark * .06 + warm * .2 + amber * .1;',
+  // релеф: всяка плочка е повдигната, осветена от показалеца
+  '  vec2 ldir = normalize(uLight - v + vec2(1e-3));',
+  '  float e = 1. - clamp(dp / (hpx / 3.), 0., 1.);',
+  '  vec2 slope = normalize(lc + vec2(1e-3)) * smoothstep(.45, 1., e);',
+  '  float lit = dot(slope, ldir);',
+  '  float big = smoothstep(1.02, 1.3, grow);',
+  '  tc = mix(tc, ph, big * .55);',                // в лупата плочките са стъкло, през което се вижда снимката
+  '  tc = mix(tc, tc * .62, clamp(-lit, 0., 1.) * (.35 + big*.55));',
+  '  tc = mix(tc, vec3(1.), clamp(lit, 0., 1.) * (.25 + big*.55));',
+  '  al = mix(al, .7, big);',
+  '  o = over(o, tc, cov * al);',
+  '  if (inside > 0.){',
+  '    float sp = pow(max(dot(dn, normalize(Ld + vec3(0.,0.,1.))), 0.), 40.);',
+  '    o = over(o, vec3(1.), inside * sp * .6 * uLens);',
+  '    float rim = 1. - smoothstep(.5, .5 + px*1.5, abs(rr - R + 1.));',
+  '    o = over(o, EDGE, inside * rim * .85 * uLens);',
+  '  }',
+  '  float outer = (uLens > .01 ? smoothstep(R + 22., R, rr) : 0.) * (1. - inside);',
+  '  float side = clamp(dot(dm / max(length(dm), 1.), vec2(.6, .8)), 0., 1.);',
+  '  o = over(o, INK, outer * (.04 + side * .1) * uLens);',
+  '  gl_FragColor = o;',
+  '}'].join('\n');
+
+  function sh(t, s){ var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)){ console.warn(gl.getShaderInfoLog(o)); return null; } return o; }
+  var a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs);
+  if (!a || !b){ cv.remove(); return; }
+  var pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)){ cv.remove(); return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var U = {}; ['uRes','uDpr','uTime','uMouse','uLight','uLens','uR','uSq','uLdir','uW','uPar',
+    'uT0','uT1','uT2','uT3','uS0','uS1','uS2','uS3'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+  gl.clearColor(1, 1, 1, 1);
+  root.classList.add('webgl');
+
+  // ---------- снимките като текстури (img[data-tex="0..3"]) ----------
+  var size = [[1,1],[1,1],[1,1],[1,1]], ready = [0,0,0,0];
+  for (var i = 0; i < 4; i++){
+    gl.activeTexture(gl.TEXTURE0 + i);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255,255,255,255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U['uT' + i], i);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-tex]'), function(el){
+    var n = +el.getAttribute('data-tex'), im = new Image();
+    im.decoding = 'async';
+    im.onload = function(){
+      gl.activeTexture(gl.TEXTURE0 + n);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      size[n] = [im.naturalWidth, im.naturalHeight]; ready[n] = 1; force = true; kick();
+    };
+    im.src = el.currentSrc || el.src;
+  });
+
+  // ---------- коя снимка е зад коя секция (section[data-bg="0..3"]) ----------
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-bg]'));
+  var w = [0,0,0,0], wT = [1,0,0,0];
+  function pick(){
+    var mid = window.innerHeight * .45, best = 0;
+    secs.forEach(function(s){ var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) best = +s.getAttribute('data-bg'); });
+    wT = [0,0,0,0]; wT[best] = 1;
+  }
+
+  var W = 0, H = 0, dpr = 1, force = true;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, fine ? 1.5 : 1);
+    W = Math.max(1, Math.round(cv.clientWidth * dpr)); H = Math.max(1, Math.round(cv.clientHeight * dpr));
+    if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+    pick(); force = true; kick();
+  }
+  function now(){ return performance.now() / 1000; }
+
+  var mouse = { x:-999, y:-999 }, lens = 0, lensTarget = 0, lastHuman = -10, lastScroll = -10;
+  var touching = false, lastTouchT = 0, mb = { vx:0, vy:0 }, lightX = -999, lightY = -999;
+  var par = { x:0, y:0 }, hx = -1, hy = -1;
+  function marbleOn(){ return !fine && window.RadoTilt && window.RadoTilt.on; }
+
+  addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    lastHuman = now(); mouse.x = hx = e.clientX; mouse.y = hy = e.clientY; lensTarget = 1; kick();
+  }, { passive:true });
+  document.addEventListener('mouseleave', function(){ lensTarget = 0; hx = hy = -1; kick(); });
+  function onTouch(e){
+    var tt = e.touches && e.touches[0]; if (!tt) return;
+    var t = now(), dt = Math.max(.008, t - lastTouchT);
+    if (touching && e.type === 'touchmove'){ mb.vx = (tt.clientX - mouse.x) / dt; mb.vy = (tt.clientY - mouse.y) / dt; } else { mb.vx = mb.vy = 0; }
+    lastTouchT = t; lastHuman = t; touching = true; mouse.x = tt.clientX; mouse.y = tt.clientY; lensTarget = 1; kick();
+  }
+  addEventListener('touchstart', onTouch, { passive:true });
+  addEventListener('touchmove', onTouch, { passive:true });
+  function endTouch(e){ if (!e.touches || !e.touches.length){ touching = false; if (!marbleOn()) lensTarget = 0; kick(); } }
+  addEventListener('touchend', endTouch, { passive:true });
+  addEventListener('touchcancel', endTouch, { passive:true });
+  addEventListener('scroll', function(){ lastScroll = now(); pick(); kick(); }, { passive:true });
+  addEventListener('radotilt', function(){
+    if (!marbleOn()) return;
+    if (mouse.x < -900){ mouse.x = cv.clientWidth * .72; mouse.y = cv.clientHeight * .4; }
+    lensTarget = 1; kick();
+  });
+
+  var lastStep = 0;
+  function stepMarble(t){
+    var dt = Math.min(.05, lastStep ? t - lastStep : .016); lastStep = t;
+    if (!marbleOn() || touching) return;
+    var T = window.RadoTilt, vw = cv.clientWidth, vh = cv.clientHeight, m = 46;
+    mb.vx += T.x * 2400 * dt; mb.vy += T.y * 2400 * dt;
+    var fr = Math.exp(-1.7 * dt); mb.vx *= fr; mb.vy *= fr;
+    mouse.x += mb.vx * dt; mouse.y += mb.vy * dt;
+    if (mouse.x < m){ mouse.x = m; mb.vx = Math.abs(mb.vx) * .55; }
+    if (mouse.x > vw - m){ mouse.x = vw - m; mb.vx = -Math.abs(mb.vx) * .55; }
+    if (mouse.y < m + 20){ mouse.y = m + 20; mb.vy = Math.abs(mb.vy) * .55; }
+    if (mouse.y > vh - m){ mouse.y = vh - m; mb.vy = -Math.abs(mb.vy) * .55; }
+  }
+
+  var raf = 0, t0 = now(), lastDraw = -1;
+  function frame(){
+    raf = 0;
+    if (document.hidden) return;
+    var t = now();
+    stepMarble(t);
+    lens += (lensTarget - lens) * (reduce ? 1 : .15);
+    var vw = cv.clientWidth, vh = cv.clientHeight, lt = reduce ? 0 : (t - t0) * .25;
+    var ltx = lens > .05 ? mouse.x : vw * .5 + Math.cos(lt) * vw * .45;
+    var lty = lens > .05 ? mouse.y : vh * .4 + Math.sin(lt) * vh * .35;
+    if (lightX < -900){ lightX = ltx; lightY = lty; }
+    lightX += (ltx - lightX) * .2; lightY += (lty - lightY) * .2;
+
+    // паралакс: снимката се плъзга срещу наклона на телефона / позицията на мишката
+    var T = window.RadoTilt || { on:false, x:0, y:0 }, px = 0, py = 0;
+    if (!reduce){
+      if (T.on){ px = -T.x * 80; py = -T.y * 80; }
+      else if (hx >= 0){ px = -(hx / vw - .5) * 60; py = -(hy / vh - .5) * 60; }
+    }
+    par.x += (px - par.x) * .12; par.y += (py - par.y) * .12;
+    var parMoving = Math.abs(px - par.x) + Math.abs(py - par.y) > .3;
+
+    // плавна смяна на снимката между секциите
+    var fading = false;
+    for (var k = 0; k < 4; k++){
+      var tk = ready[k] ? wT[k] : 0;
+      w[k] += (tk - w[k]) * (reduce ? 1 : .07);
+      if (Math.abs(tk - w[k]) > .004) fading = true;
+    }
+
+    var speed = Math.sqrt(mb.vx * mb.vx + mb.vy * mb.vy);
+    var active = fading || parMoving || Math.abs(lens - lensTarget) > .01 || (lens > .01 && (t - lastHuman < .6 || touching || speed > 4)) || Math.abs(lightX - ltx) + Math.abs(lightY - lty) > 2;
+    var scrolling = t - lastScroll < .25;
+    var interval = active ? (scrolling ? 1 / 30 : 0) : (scrolling ? 1e9 : 1 / 12);
+    if (force || reduce || t - lastDraw >= interval){
+      force = false; lastDraw = t;
+      gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uDpr, dpr);
+      gl.uniform1f(U.uTime, reduce ? 0 : t - t0);
+      gl.uniform2f(U.uMouse, mouse.x, mouse.y);
+      gl.uniform2f(U.uLight, lightX, lightY);
+      gl.uniform1f(U.uLens, lens);
+      gl.uniform1f(U.uR, fine ? 150 : 100);
+      var st = marbleOn() ? 1 + Math.min(speed / 1600, .45) : 1;
+      gl.uniform3f(U.uSq, speed > 1 ? mb.vx / speed : 1, speed > 1 ? mb.vy / speed : 0, st);
+      gl.uniform2f(U.uLdir, -.45 - T.x * .7, -.6 - T.y * .7);
+      gl.uniform4f(U.uW, w[0], w[1], w[2], w[3]);
+      gl.uniform2f(U.uPar, par.x, par.y);
+      for (var s = 0; s < 4; s++) gl.uniform2f(U['uS' + s], size[s][0], size[s][1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    if (!reduce || active) raf = requestAnimationFrame(frame);
+  }
+  function kick(){ if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
+  resize(); addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden){ force = true; kick(); } });
+  cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); root.classList.remove('webgl'); cv.style.display = 'none'; });
+})();
+</script>
+<script>/* ---------- 3D карти: менюто и контактите изпъкват към посетителя ----------
+   • С мишка: картата на приложението (и стъпките за инсталиране) се накланя към
+     показалеца, повдига се, иконата излиза напред, минава отблясък.
+   • На телефон: картите леко се превъртат като барабан при скрол и се накланят
+     с телефона; високите карти — по-малко, за да не се изкривяват.
+   • Картите се рисуват наново при смяна на езика — новите се хващат сами.
+   • При prefers-reduced-motion нищо не се движи. */
+(function(){
+  'use strict';
+  var SEL = '.card, .order, .info, .qr, .collage figure';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  root.classList.add('fx');
+
+  function set(c, rx, ry, gx, gy){
+    c.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+    c.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+    c.style.setProperty('--gx', gx.toFixed(1) + '%');
+    c.style.setProperty('--gy', gy.toFixed(1) + '%');
+    c.style.setProperty('--sx', (-ry * 1.4).toFixed(1) + 'px');
+    c.style.setProperty('--sy', (rx * 1.4).toFixed(1) + 'px');
+  }
+
+  var vis = [], io = null, pending = false;
+  if (!fine){
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var i = vis.indexOf(e.target);
+        if (e.isIntersecting && i < 0) vis.push(e.target);
+        if (!e.isIntersecting && i >= 0) vis.splice(i, 1);
+      });
+      queue();
+    }, { rootMargin: '10% 0px' });
+  }
+  function prep(c){
+    if (c.classList.contains('tilt')) return;
+    c.classList.add('tilt');
+    var g = document.createElement('span');
+    g.className = 'glare'; g.setAttribute('aria-hidden', 'true');
+    c.appendChild(g);
+    if (io){ c.classList.add('rolling'); io.observe(c); }
+  }
+  function scan(){
+    vis = vis.filter(function(c){ return c.isConnected; });
+    Array.prototype.forEach.call(document.querySelectorAll(SEL), prep);
+    queue();
+  }
+  var scanQ = false;
+  new MutationObserver(function(){ if (!scanQ){ scanQ = true; requestAnimationFrame(function(){ scanQ = false; scan(); }); } }).observe(document.body, { childList:true, subtree:true });
+  scan();
+
+  if (fine){
+    var cur = null, raf = 0, ex = 0, ey = 0;
+    function leave(c){ c.classList.remove('tilting'); set(c, 0, 0, 50, 0); }
+    document.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      var c = e.target.closest ? e.target.closest('.tilt') : null;
+      if (c !== cur){ if (cur) leave(cur); cur = c; if (c) c.classList.add('tilting'); }
+      if (!c) return;
+      ex = e.clientX; ey = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = 0; if (!cur) return;
+        var r = cur.getBoundingClientRect();
+        var x = Math.min(1, Math.max(0, (ex - r.left) / r.width));
+        var y = Math.min(1, Math.max(0, (ey - r.top) / r.height));
+        var M = r.width > 600 ? 5 : 10;   // широките карти се накланят по-малко
+        set(cur, (.5 - y) * M, (x - .5) * M, x * 100, y * 100);
+      });
+    }, { passive:true });
+    document.addEventListener('mouseleave', function(){ if (cur){ leave(cur); cur = null; } });
+    return;
+  }
+
+  // телефон: първо четем всички позиции, после пишем
+  function update(){
+    pending = false;
+    var vh = window.innerHeight, T = window.RadoTilt || { x:0, y:0 };
+    var rects = vis.map(function(c){ return c.getBoundingClientRect(); });
+    vis.forEach(function(c, i){
+      var r = rects[i];
+      var k = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / vh));
+      var s = Math.min(1, 420 / Math.max(r.height, 1));   // високите карти — по-малко
+      set(c, (-k * 4 - T.y * 9) * s, T.x * 12 * s, 50 - T.x * 60, 50 + k * 70 - T.y * 60);
+    });
+  }
+  function queue(){ if (!pending){ pending = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive:true });
+  addEventListener('resize', queue);
+  addEventListener('radotilt', queue);
+})();
+</script>
+</body>
+</html>
